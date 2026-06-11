@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <title>Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Page layout: calculator | history -->
+  <div class="page-grid">
+
+    <!-- Calculator column -->
+    <div class="calc-col">
+      <div class="calc-card" id="calcCard">
+
+        <!-- Display -->
+        <div class="display-panel">
+          <div class="expr-line" id="exprLine">&nbsp;</div>
+          <div class="main-number size-xl" id="mainDisplay">0</div>
+        </div>
+
+        <!-- Keypad  4 × 5 -->
+        <div class="keypad">
+          <button class="btn btn-clear"    data-val="AC">AC</button>
+          <button class="btn btn-function" data-val="%">%</button>
+          <button class="btn btn-function" data-val="backspace">&#x232B;</button>
+          <button class="btn btn-operator" data-val="/">&#xF7;</button>
+
+          <button class="btn btn-number"   data-val="7">7</button>
+          <button class="btn btn-number"   data-val="8">8</button>
+          <button class="btn btn-number"   data-val="9">9</button>
+          <button class="btn btn-operator" data-val="*">&times;</button>
+
+          <button class="btn btn-number"   data-val="4">4</button>
+          <button class="btn btn-number"   data-val="5">5</button>
+          <button class="btn btn-number"   data-val="6">6</button>
+          <button class="btn btn-operator" data-val="-">&minus;</button>
+
+          <button class="btn btn-number"   data-val="1">1</button>
+          <button class="btn btn-number"   data-val="2">2</button>
+          <button class="btn btn-number"   data-val="3">3</button>
+          <button class="btn btn-operator" data-val="+">+</button>
+
+          <button class="btn btn-number btn-wide" data-val="0">0</button>
+          <button class="btn btn-number"   data-val=".">.</button>
+          <button class="btn btn-equals"   data-val="=">=</button>
+        </div>
+
+        <p class="kbd-hint">Keyboard supported &middot; Esc to clear</p>
+      </div>
+    </div>
+
+    <!-- History panel -->
+    <aside class="history-panel" id="historyPanel">
+      <div class="history-header">
+        <span class="history-title">HISTORY</span>
+        <button class="history-clear-btn" id="historyClearBtn" style="display:none" onclick="clearHistory()">Clear</button>
+      </div>
+      <p class="history-empty" id="historyEmpty">No calculations yet</p>
+      <ul class="history-list" id="historyList"></ul>
+    </aside>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
